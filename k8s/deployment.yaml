@@ -1,0 +1,36 @@
+# Runs the producer continuously: 1 dummy todo every PRODUCE_INTERVAL on the test topic.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-producer
+  namespace: producer
+  labels:
+    app: todo-producer
+spec:
+  replicas: 1 # each replica produces its own stream of todos
+  selector:
+    matchLabels:
+      app: todo-producer
+  template:
+    metadata:
+      labels:
+        app: todo-producer
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: todo-producer
+          image: todo-producer:latest
+          imagePullPolicy: Never # image is loaded straight into minikube
+          env:
+            - name: KAFKA_BROKERS
+              value: my-cluster-kafka-bootstrap.kafka.svc:9092
+            - name: KAFKA_TOPIC
+              value: test
+            - name: PRODUCE_INTERVAL
+              value: 30s
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
