@@ -7,8 +7,8 @@
 //
 // Configuration (environment variables):
 //
-//	KAFKA_BROKERS     comma-separated seed brokers (default: my-cluster-kafka-bootstrap.kafka.svc:9092)
-//	KAFKA_TOPIC       topic to publish to          (default: test)
+//	KAFKA_BROKERS     comma-separated seed brokers (default: cluster-kafka-bootstrap.kafka.svc:9092)
+//	KAFKA_TOPIC       topic to publish to          (default: todo)
 //	PRODUCE_INTERVAL  time between two todos, as a Go duration (default: 30s)
 package main
 
@@ -90,8 +90,8 @@ func produce(ctx context.Context, client *kgo.Client, todo Todo) {
 
 func main() {
 	// Read configuration. The defaults point at the in-cluster Strimzi bootstrap service.
-	brokers := strings.Split(getenv("KAFKA_BROKERS", "my-cluster-kafka-bootstrap.kafka.svc:9092"), ",")
-	topic := getenv("KAFKA_TOPIC", "test")
+	brokers := strings.Split(getenv("KAFKA_BROKERS", "cluster-kafka-bootstrap.kafka.svc:9092"), ",")
+	topic := getenv("KAFKA_TOPIC", "todo")
 	interval, err := time.ParseDuration(getenv("PRODUCE_INTERVAL", "30s"))
 	if err != nil || interval <= 0 {
 		log.Fatalf("invalid PRODUCE_INTERVAL %q", os.Getenv("PRODUCE_INTERVAL"))
