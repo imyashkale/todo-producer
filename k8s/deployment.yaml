@@ -1,4 +1,4 @@
-# Runs the producer continuously: 1 dummy todo every PRODUCE_INTERVAL on the test topic.
+# Runs the producer continuously: 1 dummy todo every PRODUCE_INTERVAL on the todo topic.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -23,9 +23,9 @@ spec:
           imagePullPolicy: Never # image is loaded straight into minikube
           env:
             - name: KAFKA_BROKERS
-              value: my-cluster-kafka-bootstrap.kafka.svc:9092
+              value: cluster-kafka-bootstrap.kafka.svc:9092
             - name: KAFKA_TOPIC
-              value: test
+              value: todo
             - name: PRODUCE_INTERVAL
               value: 30s
           resources:

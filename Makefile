@@ -22,10 +22,10 @@ redeploy: build
 logs:
 	kubectl -n $(NAMESPACE) logs -f deployment/todo-producer
 
-# Read everything on the test topic (what a consumer would see)
+# Read everything on the todo topic (what a consumer would see)
 consume:
-	kubectl -n $(KAFKA_NAMESPACE) exec -it my-cluster-dual-role-0 -- \
-		bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test \
+	kubectl -n $(KAFKA_NAMESPACE) exec -it cluster-dual-role-0 -- \
+		bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic todo \
 		--from-beginning --property print.key=true --property print.headers=true
 
 undeploy:
