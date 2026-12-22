@@ -9,15 +9,16 @@ build:
 	docker build -t $(IMAGE) .
 	minikube image load --overwrite=true $(IMAGE)
 
+# Do everything: build the image, load it, apply all config, and restart the pod.
+# The restart is needed because the tag stays :latest, so apply alone misses code changes.
 deploy: build
 	kubectl apply -f k8s/namespace.yaml
 	kubectl apply -f k8s/deployment.yaml
-	kubectl -n $(NAMESPACE) rollout status deployment/todo-producer --timeout=120s
-
-# Pick up a freshly built image (tag stays :latest, so force a new rollout)
-redeploy: build
 	kubectl -n $(NAMESPACE) rollout restart deployment/todo-producer
 	kubectl -n $(NAMESPACE) rollout status deployment/todo-producer --timeout=120s
+
+# Same as deploy, kept for convenience
+redeploy: deploy
 
 logs:
 	kubectl -n $(NAMESPACE) logs -f deployment/todo-producer
